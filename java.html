@@ -1,0 +1,38 @@
+<body>
+    <h2>program hitung umur</h2>
+    <label for="tahun">Masukkan Tahun Lahir</label>
+    <input type="number" id="tahun" placeholder="contoh: 2006">
+    <button onclick="hitungumur()">hitung</button>
+
+<p id="hasil"></p>
+
+<script>
+    function hitungumur() {
+        let tahunlahir = document.getElementById("tahun").value;
+        console.log(tahunlahir);
+        let tahunSekarang = new Date().getFullYear();
+        console.log(tahunSekarang);
+        let umur = tahunSekarang - tahunlahir;
+        console.log(umur);
+
+        document.getElementById("hasil").innerHTML =
+        "umur kamu sekarang adalah" + umur + "tahun";
+
+        //1. jika kosong
+        if (tahunlahir ==="") {
+            hasil.innerHTML = "Tahun lahir tidak kosong";
+            hasil.style.color ="red"
+            return;
+        }
+        //2. jika lebih besar dari tahun sekarang
+        if (parseInt(tahunlahir) > tahunSekarang) {
+            hasil.innerHTML = "tahun lahir tidak boleh lebih dari tahun sekarang";
+            hasil.style.color ="red"
+            return
+        }
+        // jika valid
+        hasil.innerHTML = "input valid!"
+        hasil.style.color = "green"
+    }
+</script>   
+</body>
